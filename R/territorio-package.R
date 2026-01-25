@@ -8,8 +8,10 @@
 #'    \item Function \code{territorio}
 #'  }
 #'
-#' @docType package
-#' @name territorio-package
-#' @author \packageAuthor{territorio} <fulvio.nedel@ufsc.br>
+#' @author \packageAuthor{territorio} <fulvio.nedel@gmail.com>
 #'
+#' @keywords internal
+"_PACKAGE"
+## usethis namespace: start
+## usethis namespace: end
 NULL

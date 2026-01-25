@@ -28,6 +28,8 @@ str(brasil)
 sc = territorio::territorio() # ou
 # sc = territorio::territorio(local = "SC")
 str(sc)
+# Com todas as variáveis
+territorio(tipo = "longo") |> str()
 
 # Criar um data frame com os municípios do Rio Grande do Sul:
 rs = territorio::territorio(local = "RS")
@@ -43,4 +45,3 @@ pr = territorio::regiao[territorio::regiao$CO_UF == 41, ] # ou
 str(pr)
 
 }
-

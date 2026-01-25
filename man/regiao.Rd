@@ -4,12 +4,13 @@
 \name{regiao}
 \alias{regiao}
 \title{Dados territoriais do SUS}
-\format{An object of class \code{data.frame} with 5631 rows and 34 columns.}
+\format{
+An object of class \code{data.frame} with 5631 rows and 34 columns.
+}
 \usage{
-regiao
+data(regiao)
 }
 \description{
 Banco de dados com municípios e regiões administrativas e de saúde brasileiras usadas pelo DATASUS
 }
 \keyword{datasets}
-

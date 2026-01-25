@@ -12,4 +12,3 @@ macsaude(x)
 \description{
 Inclui o nome da Macrorregião de Saúde do município numa base de dados com municípios brasileiros identificados pelo código do IBGE em variável de nome `CO_MUNICIP`.
 }
-

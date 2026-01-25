@@ -14,7 +14,8 @@ The territorio package provides a data set with the Brazilian municipalities, th
    \item Function \code{territorio}
  }
 }
-\author{
-\packageAuthor{territorio} <fulvio.nedel@ufsc.br>
-}
 
+\author{
+\packageAuthor{territorio} <fulvio.nedel@gmail.com>
+}
+\keyword{internal}
