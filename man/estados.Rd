@@ -9,12 +9,16 @@ estados()
 \description{
 Lista as siglas e nomes dos estados e Distrito Federal do Brasil segundo seu código no IBGE. Com isso, permite a decodificação do código do IBGE para a sigla ou nome da Unidade da Federação.
 }
+\note{
+É uma função interna (não foi exportada) e não precisaria ter esta ajuda
+}
 \examples{
-estados()
-estados()[,2]
-estados()$siglauf
-estados()[,3]
-estados()$nomeuf
+territorio:::estados()
+territorio:::estados()[,2]
+territorio:::estados()$siglauf
+territorio:::estados()[,3]
+territorio:::estados()$nomeuf
+
 
 }
 \author{

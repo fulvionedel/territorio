@@ -4,12 +4,12 @@
 \alias{territorio}
 \title{Classifica os municípios nas unidades administrativas e de saúde brasileiras}
 \usage{
-territorio(local = "SC", ano = 2012, tipo = "curto")
+territorio(local = "Brasil", ano = 2013, tipo = "curto")
 }
 \arguments{
-\item{local}{"SC" (padrão) seleciona apenas os municípios de Santa Catarina, "RS" seleciona apenas os municípios do Rio Grande do Sul. Qualquer outra opção (deve ir entre aspas, simples ou duplas) retorna um banco com todos os municípios brasileiros.}
+\item{local}{Seleciona a Unidade da Federação (UF). A sigla da UF deve estar em mmaiúsculas e entre aspas. "Brasil" (padrão) inclui todos os municípios.}
 
-\item{ano}{Exclui municípios com data de instalação posterior ao ano de escolha. O padrão é 2012.}
+\item{ano}{Exclui municípios com data de instalação posterior ao ano de escolha. O padrão é 2013.}
 
 \item{tipo}{"curto" (padrão) retorna um banco com oito variáveis, qualquer outra opção (deve ir entre aspas, simples ou duplas) retorna um banco com 30 variáveis}
 }
@@ -21,27 +21,19 @@ O arquivo na "Transferência de arquivos" ou no servidor `ftp` do DATASUS fala e
 }
 \examples{
 # Criar um data frame com todos os municípios brasileiros:
-brasil = territorio::territorio(local = " ")
-str(brasil)
-
-# Criar um data frame com os municípios de Santa Catarina:
-sc = territorio::territorio() # ou
-# sc = territorio::territorio(local = "SC")
-str(sc)
-# Com todas as variáveis
-territorio(tipo = "longo") |> str()
+territorio() |>
+  str()
+# ou
+territorio("Brasil") |>
+  str()
 
 # Criar um data frame com os municípios do Rio Grande do Sul:
-rs = territorio::territorio(local = "RS")
-str(rs)
+territorio(local = "RS") |>
+  str()
 
-# Criar um data frame com os municípios do Paraná:
-# Como a opção local = "PR" ainda não implementada,
-# dispensa-se a função e usa-se diretamente o banco de
-# dados regiao para a seleção desejada:
-pr = territorio::regiao[territorio::regiao$CO_UF == 41, ] # ou
-# library(territorio)
-# pr = regiao[regiao$CO_UF == 41, ]
-str(pr)
+# Com todas as variáveis, para Santa Catarina:
+territorio("SC", tipo = "longo") |>
+  str()
+
 
 }
