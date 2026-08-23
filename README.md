@@ -21,10 +21,10 @@ O pacote `territorio` facilita esse processo, apresentando uma base de dados --`
 
 ### Instalação
 
-O pacote `territorio` pode ser instalado no **R** através do pacote `devtools`, com os seguintes comandos:
+O pacote `territorio` pode ser instalado no **R** através do pacote `remotes`, com os seguintes comandos:
       
-    install.packages("devtools") # desnecessário se o pacote devtools já estiver instalado
-    devtools::install_github("fulvionedel/territorio")
+    install.packages("remotes") # desnecessário se o pacote já estiver instalado
+    remotes::install_github("fulvionedel/territorio")
 
 ### Conteúdo
 
@@ -32,33 +32,25 @@ O pacote `territorio` contém quatro objetos:
   - `regiao` Base de dados com as informações
   - `macsaude` Função para nomear as Macrorregiões de Saúde
   - `regional` Função para nomear as Regiões de Saúde
-  - `territorio` Função para a seleção das informações por Estado   
+  - `territorio` Função para a seleção das informações por Estado  
   
   
-***Fonte dos dados:*** ftp://ftp.datasus.gov.br/territorio/tabelas/base_territorial.zip
+***Fonte dos dados:*** \url{ftp://ftp.datasus.gov.br/territorio/tabelas/base_territorial.zip}
 
 ### Exemplos de uso
 
   - Criar um `data frame` com todos os municípios brasileiros:
   
-        brasil = territorio::territorio(local = " ")
-  
+        brasil = territorio::territorio() # ou 
+        brasil = territorio::territorio("Brasil")
+        
   - Criar um `data frame` com os municípios de Santa Catarina:
   
-        sc = territorio::territorio() # ou
         sc = territorio::territorio(local = "SC")
 
-  - Criar um `data frame` com os municípios do Rio Grande do Sul:
+  - Criar um `data frame` com os municípios do Rio Grande do Sul, com todas as variáveis da base:
   
-        rs = territorio::territorio(local = "RS")
-  
-  - Criar um `data frame` com os municípios do Paraná (opção ainda não implementada na função `territorio`):
-  
-        pr = droplevels(territorio::regiao[territorio::regiao$CO_UF == 41, ]) # ou
-        library(territorio)
-        pr = droplevels(regiao[regiao$CO_UF == 41, ])
-  
-  Ou seja, para uma seleção ainda não implementada na função `territorio`, pode-se dispensar a função e usar diretamente a base de dados `regiao`.  
+        rs = territorio::territorio(local = "RS", tipo = "longo")
   
   - Acrescentar o nome da Macrorregião ou da Regiao de Saúde a uma base de dados com municípios brasileiros:
       
@@ -71,11 +63,10 @@ O pacote `territorio` contém quatro objetos:
           
 ### Nota
 
-A base de dados `regiao` contém todos os municípios da federação e pode assim ser subdividida das mais variadas formas, de acordo com o interesse do usuário. As mais frequentes, nos estudos sobre o SUS, me parecem ser a seleção por estado e a classificação por região de saúde. A função `territorio` foi desenvolvida para facilitar essas seleções. Entretanto, por enquanto ela permite apenas a seleção de municípios do Rio Grande do Sul ou de Santa Catarina (obviamente por interesses pessoais, o pacote foi desenvolvido especialmente para @s alun@s ;-) ).
+A base de dados `regiao` contém todos os municípios da federação e pode assim ser subdividida de acordo com o interesse do usuário. As mais frequentes, nos estudos sobre o SUS, me parecem ser a seleção por estado e a classificação por região de saúde. A função `territorio` foi desenvolvida para facilitar essas seleções. 
 
 ### TODO
 
-1. Completar as opções de seleção, incluir todas as UF
-2. Incluir os nomes das UF e outras regiões
-3. Incluir coordenadas geográficas das UF e outras regiões
+#. Incluir os nomes de outras regiões, além das UF 
+#. Incluir coordenadas geográficas das UF e outras regiões 
 
