@@ -67,6 +67,6 @@ A base de dados `regiao` contém todos os municípios da federação e pode assi
 
 ### TODO
 
-#. Incluir os nomes de outras regiões, além das UF 
-#. Incluir coordenadas geográficas das UF e outras regiões 
+  1. Incluir os nomes de outras regiões, além das UF  
+  2. Incluir coordenadas geográficas das UF e outras regiões 
 
