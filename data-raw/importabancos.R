@@ -1,0 +1,5 @@
+library(Rcoisas)
+data("RDRS2019")
+usethis::use_data(RDRS2019)
+data("POPRS2019")
+usethis::use_data(POPRS2019)
