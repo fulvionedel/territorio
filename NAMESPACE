@@ -2,5 +2,11 @@
 
 export(macsaude)
 export(microreg)
+export(nomemun)
 export(regional)
 export(territorio)
+importFrom(dplyr,
+  any_of,
+  left_join,
+  relocate
+)
