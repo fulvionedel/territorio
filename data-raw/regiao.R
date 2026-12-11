@@ -6,60 +6,40 @@
 #'
 # Baixar os arquivos
 #
-# base_territorial = tempfile()
-# download.file("ftp://ftp.datasus.gov.br/territorio/tabelas/base_territorial.zip", base_territorial)
-# td <- tempdir()
-#
-# unzip(base_territorial, files="rl_municip_macsaud.dbf", overwrite=TRUE)
-# fpath <- file.path(td, "rl_municip_macsaud.dbf")
-# x = foreign::read.dbf(fpath)
-# head(x)
-#
-#
-# # Macrorregiões de saúde
-# arquivos = unz(base_territorial, "base_territorial2005/rl_municip_macsaud.dbf")
-# macsaude = foreign::read.dbf(unz(base_territorial, "base_territorial2005/rl_municip_macsaud.dbf"))
-#
-# file.remove("modI.xlsx")
-#
-# rm(saite)
+base_territorial = tempfile()
+download.file("ftp://ftp.datasus.gov.br/territorio/tabelas/2026/06-base_territorial_jun26.zip", base_territorial)
 
+# Macrorregiões de saúde
+macsaude = read.csv2(unz(base_territorial, "rl_municip_macsaud.csv"))
 
 # Os municípios com suas informações
-munici <- foreign::read.dbf("base_territorial2005/tb_municip.dbf")
+munici <- read.csv2(unz(base_territorial, "tb_municip.csv"))
 
 # Tabelas de relacionamento de códigos do município e agrupamentos maiores
-rlmacsaude <- foreign::read.dbf("base_territorial2005/rl_municip_macsaud.dbf")
-rlmicibge <- foreign::read.dbf("base_territorial2005/rl_municip_micibge.dbf")
-rlregmetr <- foreign::read.dbf("base_territorial2005/rl_municip_regmetr.dbf")
-rlregsaude <- foreign::read.dbf("base_territorial2005/rl_municip_regsaud.dbf")
+rlmacsaude <- read.csv2(unz(base_territorial, "rl_municip_macsaud.csv"))
+rlmicibge  <- read.csv2(unz(base_territorial, "rl_municip_micibge.csv"))
+rlregmetr  <- read.csv2(unz(base_territorial, "rl_municip_regmetr.csv"))
+rlregsaude <- read.csv2(unz(base_territorial, "rl_municip_regsaud.csv"))
 
 # Bancos com os nomes dos agrupamentos maiores
-macsaude <- foreign::read.dbf("base_territorial2005/tb_macsaud.dbf")
+macsaude <- read.csv2(unz(base_territorial, "tb_macsaud.csv"))
 # macsaude = droplevels(macsaude[macsaude$CO_STATUS == "ATIVO", c(1,3)])
 macsaude = macsaude[, c(1,3)]
 names(macsaude)[2] = "nomemacsaude"
 
-micibge <- foreign::read.dbf("base_territorial2005/tb_micibge.dbf")
+micibge <- read.csv2(unz(base_territorial, "tb_micibge.csv"))
 micibge = micibge[, c(1,3)]
 names(micibge)[2] = "nomemicibge"
 
-regmetr <- foreign::read.dbf("base_territorial2005/tb_regmetr.dbf")
+regmetr <- read.csv2(unz(base_territorial, "tb_regmetr.csv"))
 regmetr = regmetr[, c(1,4)]
 names(regmetr)[2] = "nomeregmetr"
 
-regsaude <- foreign::read.dbf("base_territorial2005/tb_regsaud.dbf")
+regsaude <- read.csv(unz(base_territorial, "tb_regsaud.csv"))
 regsaude = regsaude[, c(1,3)]
 names(regsaude)[2] = "nomeregsaude"
 
 # Juntar os códigos dos agrupamentos maiores com seus nomes
-## Há diferença entre os níveis de CO_MACSAUD na tabela de relacionamento e no banco com os nomes:
-# length(levels(macsaude$CO_MACSAUD))
-# length(levels(rlmacsaude$CO_MACSAUD))
-# levels(macsaude$CO_MACSAUD)[levels(macsaude$CO_MACSAUD) %in% levels(rlmacsaude$CO_MACSAUD) == FALSE]
-# levels(rlmacsaude$CO_MACSAUD)[levels(rlmacsaude$CO_MACSAUD) %in% levels(macsaude$CO_MACSAUD) == FALSE]
-# x = droplevels(macsaude[levels(macsaude$CO_MACSAUD) %in% levels(rlmacsaude$CO_MACSAUD) == FALSE, ])
-# str(x)
 macsaude = merge(rlmacsaude, macsaude)
 micibge = merge(rlmicibge, micibge)
 regmetr = merge(rlregmetr, regmetr)
@@ -91,14 +71,10 @@ regiao <- droplevels(regiao)
 
 # Colocar o nome do município ao lado do código
 names(regiao)
-regiao = regiao[ , c(1,13,2:12,14:34)]
+regiao = regiao[ , c(1,14,2:13,15,20,16:19,21:35)]
 
-# save(regiao, file = "../data/regiao.RData", compress = 'xz')
-# save(regiao, file = "../data/regiao.RData")
-save(regiao, file = "../R/sysdata.rda", compress = "xz")
+usethis::use_data(regiao, overwrite = TRUE)
 rm(macsaude, micibge, munici, regmetr, regsaude)
 
 # x = munici[!munici$CO_MUNICIP %in% regiao$CO_MUNICIP, ]
 # x
-
-usethis::use_data(regiao, overwrite = TRUE)
