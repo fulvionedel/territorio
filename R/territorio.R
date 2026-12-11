@@ -20,10 +20,15 @@
 #' # Criar um data frame com os municípios do Rio Grande do Sul:
 #' territorio(local = "RS") |>
 #'   str()
+#' territorio(local = "RS", ano = 2010) |>
+#'   str()
 #'
 #' # Com todas as variáveis, para Santa Catarina:
 #' territorio("SC", tipo = "longo") |>
 #'   str()
+#' territorio("SC", ano = 2012) |>
+#'   str()
+#'
 #'
 #'
 territorio <- function (local = "Brasil", ano = 2013, tipo = "curto")
@@ -42,6 +47,7 @@ territorio <- function (local = "Brasil", ano = 2013, tipo = "curto")
       CO_MUNICIP <- nomeregsaude <- NU_LATITUD <- NU_LONGIT <- NULL
       regiao <- subset(regiao, select = c(CO_MUNICIP:nomeregsaude, NU_LATITUD, NU_LONGIT))
 
+    regiao <- droplevels(regiao)
     rownames(regiao) <- NULL
 
 return(regiao)

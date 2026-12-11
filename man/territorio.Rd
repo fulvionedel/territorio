@@ -30,10 +30,15 @@ territorio("Brasil") |>
 # Criar um data frame com os municípios do Rio Grande do Sul:
 territorio(local = "RS") |>
   str()
+territorio(local = "RS", ano = 2010) |>
+  str()
 
 # Com todas as variáveis, para Santa Catarina:
 territorio("SC", tipo = "longo") |>
   str()
+territorio("SC", ano = 2012) |>
+  str()
+
 
 
 }
