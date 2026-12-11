@@ -5,7 +5,7 @@
 \alias{regiao}
 \title{Dados territoriais do SUS}
 \format{
-An object of class \code{data.frame} with 5631 rows and 34 columns.
+An object of class \code{data.frame} with 5547 rows and 34 columns.
 }
 \usage{
 data(regiao)

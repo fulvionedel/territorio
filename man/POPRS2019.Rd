@@ -4,7 +4,7 @@
 \name{POPRS2019}
 \alias{POPRS2019}
 \title{População do RS para o ano de 2019.
-Arquivo importado de \code{\link{Rcoisas}}.}
+Arquivo importado de \code{\link[Rcoisas]{POPRS2019}}.}
 \format{
 An object of class \code{data.frame} with 16898 rows and 8 columns.
 }
@@ -13,6 +13,6 @@ POPRS2019
 }
 \description{
 População do RS para o ano de 2019.
-Arquivo importado de \code{\link{Rcoisas}}.
+Arquivo importado de \code{\link[Rcoisas]{POPRS2019}}.
 }
 \keyword{datasets}

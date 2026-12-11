@@ -35,7 +35,7 @@ O pacote `territorio` contém quatro objetos:
   - `territorio` Função para a seleção das informações por Estado  
   
   
-***Fonte dos dados:*** \url{ftp://ftp.datasus.gov.br/territorio/tabelas/base_territorial.zip}
+***Fonte dos dados:***  ftp://ftp.datasus.gov.br/territorio/tabelas/2026/06-base_territorial_jun26.zip
 
 ### Exemplos de uso
 

@@ -4,7 +4,7 @@
 \name{RDRS2019}
 \alias{RDRS2019}
 \title{Registros de AIH do RS para o ano de 2019.
-Arquivo importado de \code{\link{Rcoisas}}.}
+Arquivo importado de \code{\link[Rcoisas]{RDRS2019}}.}
 \format{
 An object of class \code{data.frame} with 10000 rows and 113 columns.
 }
@@ -13,6 +13,6 @@ RDRS2019
 }
 \description{
 Registros de AIH do RS para o ano de 2019.
-Arquivo importado de \code{\link{Rcoisas}}.
+Arquivo importado de \code{\link[Rcoisas]{RDRS2019}}.
 }
 \keyword{datasets}

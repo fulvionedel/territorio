@@ -1,14 +1,15 @@
 Package: territorio
 Type: Package
 Title: Agrupamentos territoriais do SUS
-Version: 0.1.2
-Date: 2026-08-23
+Version: 0.1.2.1
+Date: \today
 Author: Fúlvio Borges Nedel
 Maintainer: Fúlvio B. Nedel <fulvionedel@gmail.com>
 Description: Classifica os municípios brasileiros nas divisões territoriais usadas pelo DATASUS.
 Depends: 
+    dplyr,
     R (>= 4.1.0)
 License: GPL (>=2)
 Encoding: UTF-8
 LazyData: true
-Config/roxygen2/version: 8.0.0
+Config/roxygen2/version: 8.1.1

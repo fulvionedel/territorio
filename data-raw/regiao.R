@@ -9,8 +9,8 @@
 base_territorial = tempfile()
 download.file("ftp://ftp.datasus.gov.br/territorio/tabelas/2026/06-base_territorial_jun26.zip", base_territorial)
 
-# Macrorregiões de saúde
-macsaude = read.csv2(unz(base_territorial, "rl_municip_macsaud.csv"))
+# Listar os arquivos compactados
+unzip(base_territorial, list = T)
 
 # Os municípios com suas informações
 munici <- read.csv2(unz(base_territorial, "tb_municip.csv"))
@@ -22,6 +22,7 @@ rlregmetr  <- read.csv2(unz(base_territorial, "rl_municip_regmetr.csv"))
 rlregsaude <- read.csv2(unz(base_territorial, "rl_municip_regsaud.csv"))
 
 # Bancos com os nomes dos agrupamentos maiores
+
 macsaude <- read.csv2(unz(base_territorial, "tb_macsaud.csv"))
 # macsaude = droplevels(macsaude[macsaude$CO_STATUS == "ATIVO", c(1,3)])
 macsaude = macsaude[, c(1,3)]
@@ -34,6 +35,8 @@ names(micibge)[2] = "nomemicibge"
 regmetr <- read.csv2(unz(base_territorial, "tb_regmetr.csv"))
 regmetr = regmetr[, c(1,4)]
 names(regmetr)[2] = "nomeregmetr"
+# Corrige diferença de nomes:
+names(rlregmetr)[2] <- names(regmetr)[1]
 
 regsaude <- read.csv(unz(base_territorial, "tb_regsaud.csv"))
 regsaude = regsaude[, c(1,3)]
@@ -41,9 +44,9 @@ names(regsaude)[2] = "nomeregsaude"
 
 # Juntar os códigos dos agrupamentos maiores com seus nomes
 macsaude = merge(rlmacsaude, macsaude)
-micibge = merge(rlmicibge, micibge)
+micibge = merge(rlmicibge, micibge, all.x = T)
 regmetr = merge(rlregmetr, regmetr)
-regsaude = merge(rlregsaude, regsaude)
+regsaude = merge(rlregsaude, regsaude, )
 
 rm(rlmacsaude, rlmicibge, rlregmetr, rlregsaude)
 
@@ -71,10 +74,10 @@ regiao <- droplevels(regiao)
 
 # Colocar o nome do município ao lado do código
 names(regiao)
-regiao = regiao[ , c(1,14,2:13,15,20,16:19,21:35)]
+regiao = regiao[ , c(1,13,2:12, 14:34)]
 
 usethis::use_data(regiao, overwrite = TRUE)
 rm(macsaude, micibge, munici, regmetr, regsaude)
-
+# unlink(c('rl*', 'tb_*'))
 # x = munici[!munici$CO_MUNICIP %in% regiao$CO_MUNICIP, ]
 # x
